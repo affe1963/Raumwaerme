@@ -1,0 +1,16 @@
+{
+  "domain": "raumwaerme",
+  "name": "Raumw\u00e4rme",
+  "version": "0.3.0.dev24",
+  "config_flow": true,
+  "integration_type": "helper",
+  "iot_class": "local_polling",
+  "dependencies": [
+    "websocket_api"
+  ],
+  "requirements": [],
+  "codeowners": [],
+  "after_dependencies": [
+    "frontend"
+  ]
+}

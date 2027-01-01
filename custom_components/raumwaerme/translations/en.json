@@ -1,0 +1,601 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Select temperature source",
+        "description": "Choose the source for the observed room temperature. Thermostat readings are only approximate. When both sources are selected, the other is used as a fallback.",
+        "data": {
+          "temperature_source": "Temperature source"
+        }
+      },
+      "reconfigure": {
+        "title": "Select temperature source",
+        "description": "Choose the source for the observed room temperature. Thermostat readings are only approximate. When both sources are selected, the other is used as a fallback.",
+        "data": {
+          "temperature_source": "Temperature source"
+        }
+      },
+      "room": {
+        "title": "Room configuration",
+        "description": "Analysis observes the room. When setpoint synchronization is explicitly enabled, Raumwärme transfers changes between the selected individual radiator thermostats in heating mode. Other controllers must not write setpoints for these devices simultaneously. Measurements are archived when device assignments change.",
+        "data": {
+          "name": "Room name",
+          "indoor": "Room temperature sensor",
+          "climates": "Radiator thermostats or shared room controller (only individual thermostats for synchronization)",
+          "outdoor": "Local outdoor temperature sensor",
+          "weather": "Weather service (fallback)",
+          "comfort": "Desired comfort temperature (for heat-up estimation only)",
+          "window": "Window contact (optional)",
+          "adaptive_comfort": "Adaptive comfort control (adjust thermostat targets during scheduled comfort)",
+          "sync_enabled": "Synchronize setpoints of all radiator thermostats (optional)",
+          "mold_enabled": "Monitor mold risk (optional, no heating action)",
+          "schedule_preview_enabled": "Configure weekly heating schedule",
+          "calendar_preview_enabled": "Enable local calendar preview (read only)",
+          "indoor_max_age": "Room sensor – max. data age",
+          "outdoor_max_age": "Outdoor sensor – max. data age"
+        },
+        "data_description": {
+          "indoor_max_age": "0 = automatic device profile. Learning requires fresher data.",
+          "outdoor_max_age": "0 = automatic device profile. Learning requires fresher data."
+        }
+      },
+      "mold": {
+        "title": "Mold risk – measurement sources",
+        "description": "Monitoring and advice only. Select the wall temperature sensor or enter the estimated temperature difference to the coldest wall. Complete local outdoor measurement pairs have priority over weather data. A check interval is independent of the maximum age of each sensor reading.",
+        "data": {
+          "mold_indoor_humidity": "Indoor humidity",
+          "mold_outdoor_humidity": "Local outdoor humidity (optional with weather service)",
+          "mold_wall_sensor": "Wall temperature sensor",
+          "mold_wall_offset": "Estimated wall cooling",
+          "mold_wait": "Ventilation grace period before renewed warning",
+          "mold_learning": "Recognize temporary humidity peaks",
+          "mold_interval": "Check interval",
+          "mold_indoor_humidity_max_age": "Indoor humidity – max. data age",
+          "mold_outdoor_humidity_max_age": "Outdoor humidity – max. data age",
+          "mold_wall_sensor_max_age": "Wall sensor – max. data age"
+        },
+        "data_description": {
+          "mold_indoor_humidity_max_age": "0 = automatic device profile. Learning requires fresher data.",
+          "mold_outdoor_humidity_max_age": "0 = automatic device profile. Learning requires fresher data.",
+          "mold_wall_sensor_max_age": "0 = automatic device profile. Learning requires fresher data.",
+          "mold_wall_offset": "Difference between indoor air and coldest wall, in K. Only without a wall sensor."
+        }
+      },
+      "schedule": {
+        "title": "Weekly heating schedule – preview or control",
+        "description": "Enter heating periods for each day, e.g. 06:00-08:00, 15:00-20:00. Empty days use setback. 22:00-06:00 crosses midnight. Copying replaces Tuesday through Friday with Monday. Enable control separately and disable competing schedules. First change occurs at the next observed transition.",
+        "data": {
+          "schedule_comfort": "Comfort temperature",
+          "schedule_setback": "Setback temperature",
+          "schedule_copy_weekdays": "Copy Monday to Tuesday through Friday",
+          "schedule_mon": "Monday",
+          "schedule_tue": "Tuesday",
+          "schedule_wed": "Wednesday",
+          "schedule_thu": "Thursday",
+          "schedule_fri": "Friday",
+          "schedule_sat": "Saturday",
+          "schedule_sun": "Sunday",
+          "schedule_control_enabled": "Explicitly enable scheduled control (heating commands from next transition)",
+          "overwrite_days": "Vorhandene Zeiten beim Kopieren überschreiben"
+        }
+      },
+      "calendar": {
+        "title": "Local calendar – room preview",
+        "description": "Assign up to four local calendars to one site and person for this room. Enter one exact event title => program name per line (e.g. Night shift => Night). No commands or absence inference; the weekly plan remains unchanged.",
+        "data": {
+          "calendar_site": "Site",
+          "calendar_person": "Person (clear name)",
+          "calendar_entities": "Local calendars",
+          "calendar_programs": "Event title => program (one per line)"
+        }
+      },
+      "planner": {
+        "title": "Heizplan bearbeiten",
+        "description": "Während der Heizzeiten gilt die Komforttemperatur, sonst die Absenktemperatur. Erst in der Wochenvorschau speichern.\n\n{info}",
+        "data": {
+          "action": "Was möchtest du tun?"
+        }
+      },
+      "settings": {
+        "title": "Temperaturen und Eingabe",
+        "description": "{info}",
+        "data": {
+          "name": "Planname",
+          "comfort": "Komforttemperatur",
+          "setback": "Absenktemperatur",
+          "input": "Eingabeart",
+          "band": "Toleranz zur Beobachtung"
+        }
+      },
+      "kind": {
+        "title": "Heizungsart",
+        "description": "{info}",
+        "data": {
+          "kind": "Heizungsart"
+        }
+      },
+      "work": {
+        "title": "Arbeitswoche ohne Kalender",
+        "description": "{info}",
+        "data": {
+          "days": "Arbeitstage"
+        }
+      },
+      "day": {
+        "title": "Zeiten auswählen",
+        "description": "{info}",
+        "data": {
+          "row": "Tag oder Profil"
+        }
+      },
+      "literal": {
+        "title": "Heizzeiten als Text",
+        "description": "{info}",
+        "data": {
+          "times": "Heizzeiten"
+        }
+      },
+      "intervals": {
+        "title": "Heizzeiten bearbeiten",
+        "description": "{info}",
+        "data": {
+          "action": "Was möchtest du tun?"
+        }
+      },
+      "clear": {
+        "title": "Heizzeiten löschen",
+        "description": "{info}",
+        "data": {
+          "confirm": "Änderung bestätigen"
+        }
+      },
+      "window": {
+        "title": "Heizzeit eingeben",
+        "description": "{info}",
+        "data": {
+          "fh": "Von – Stunde",
+          "fm": "Von – Minute",
+          "th": "Bis – Stunde",
+          "tm": "Bis – Minute"
+        }
+      },
+      "copy": {
+        "title": "Tag kopieren",
+        "description": "{info}",
+        "data": {
+          "src": "Kopieren von",
+          "dest": "Kopieren auf"
+        }
+      },
+      "replace": {
+        "title": "Ausgewählte Tage ersetzen",
+        "description": "{info}",
+        "data": {
+          "confirm": "Änderung bestätigen"
+        }
+      },
+      "slots": {
+        "title": "Heizpläne dieses Raums",
+        "description": "{info}",
+        "data": {
+          "slot": "Speicherplatz"
+        }
+      },
+      "slot": {
+        "title": "Speicherplatz verwalten",
+        "description": "{info}",
+        "data": {
+          "action": "Was möchtest du tun?"
+        }
+      },
+      "slot_confirm": {
+        "title": "Auftrag bestätigen",
+        "description": "{info}",
+        "data": {
+          "name": "Planname",
+          "days": "Dauer in Tagen (alternativ zum Enddatum)",
+          "until": "Ende in Ortszeit (TT.MM.JJJJ HH:MM)",
+          "confirm": "Änderung bestätigen"
+        }
+      },
+      "extend": {
+        "title": "Befristung verlängern",
+        "description": "{info}",
+        "data": {
+          "until": "Ende in Ortszeit (TT.MM.JJJJ HH:MM)"
+        }
+      },
+      "finish_visit": {
+        "title": "Vorzeitig zurückkehren",
+        "description": "{info}",
+        "data": {
+          "confirm": "Änderung bestätigen"
+        }
+      },
+      "review": {
+        "title": "Wochenvorschau und Freigabe",
+        "description": "{info}\n\nDauerhafte Pläne senden erst beim nächsten Wechsel. Befristete Pläne beginnen etwa zwei Minuten nach dem Speichern.",
+        "data": {
+          "control": "Zeitsteuerung aktivieren (Heizbefehle ab nächstem Wechsel)",
+          "confirm": "Diesen Entwurf speichern (aus = zurück)",
+          "preview": "Wochenplan-Vorschau aktivieren"
+        }
+      },
+      "weekedit": {
+        "title": "Heating times · Week",
+        "description": "{info}",
+        "data": {
+          "name": "Planname",
+          "comfort": "Komforttemperatur",
+          "setback": "Absenktemperatur",
+          "schedule_mon": "Montag",
+          "schedule_tue": "Dienstag",
+          "schedule_wed": "Mittwoch",
+          "schedule_thu": "Donnerstag",
+          "schedule_fri": "Freitag",
+          "schedule_sat": "Samstag",
+          "schedule_sun": "Sonntag",
+          "rw_h03_next": "Weiter zu",
+          "rw_mode": "Schedule type",
+          "rw_days": "Workdays",
+          "rw_p0": "Workday morning",
+          "rw_p1": "Day off morning",
+          "rw_p2": "Evening before work",
+          "rw_p3": "Evening before day off"
+        }
+      },
+      "weekstore": {
+        "title": "Save new plan",
+        "description": "{info}\n\nThe base plan stays unchanged. Activate separately.",
+        "data": {
+          "confirm": "Save plan (off = back)"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Enter a room name.",
+      "missing_climate": "Select at least one thermostat.",
+      "missing_outside": "Select at least one outdoor temperature source.",
+      "same_sensor": "Indoor and outdoor sensors must differ.",
+      "duplicate_room": "An observation already exists for this room sensor.",
+      "duplicate_climate": "Select each thermostat once.",
+      "sync_needs_two": "Synchronization requires at least two individual radiator thermostats.",
+      "sync_overlap": "A thermostat is already assigned to another room that would participate in synchronization.",
+      "missing_indoor": "A room sensor is required for this selection.",
+      "invalid_source": "Select a temperature source.",
+      "mold_external_required": "Mold risk monitoring requires an independent room sensor as the preferred source.",
+      "mold_sensor_required": "Select a suitable sensor.",
+      "mold_local_pair": "Local outdoor humidity requires a local outdoor temperature sensor.",
+      "mold_outside_required": "Configure local outdoor humidity or a weather service.",
+      "mold_wall_choose": "Select only one of the two wall temperature options.",
+      "mold_wall_required": "Provide a wall temperature sensor or estimated wall temperature drop.",
+      "mold_same_sensor": "Separate entities are required for distinct measurement locations and quantities.",
+      "mold_invalid": "Invalid mold monitoring setting.",
+      "schedule_invalid": "Invalid periods or temperatures. Periods must not overlap; setback must not exceed comfort.",
+      "schedule_sync_required": "Setpoint synchronization must be enabled for multiple radiators.",
+      "calendar_invalid": "Check calendar, site and person.",
+      "calendar_rules_invalid": "Enter unique title => program pairs, one per line (max. 24).",
+      "calendar_local_required": "Select only local Home Assistant calendars.",
+      "calendar_scope_conflict": "Calendar already assigned to another site or person.",
+      "plan_invalid": "Eingaben prüfen. Keine Überschneidungen, Absenkung höchstens Komfort. Für mehrere Geräte bei aktiver Zeitsteuerung Kopplung einschalten.",
+      "confirm_copy": "Zum Ersetzen der vorhandenen Heizzeiten bitte das Überschreiben bestätigen.",
+      "sensor_age_invalid": "Use 0 (automatic) or 5–360 minutes."
+    },
+    "abort": {
+      "reconfigure_successful": "Room configuration updated.",
+      "plan_changed": "Einstellungen wurden inzwischen geändert. Bitte neu öffnen.",
+      "period_elapsed": "Das Ende liegt zu nahe. Bitte neu planen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Select temperature source",
+        "description": "Choose the source for the observed room temperature. Thermostat readings are only approximate. When both sources are selected, the other is used as a fallback.",
+        "data": {
+          "temperature_source": "Temperature source",
+          "calendar_only": "Edit calendar only (keep other settings)",
+          "planner_only": "Heizzeiten direkt bearbeiten",
+          "coldpoint_only": "Kältepunkte messen oder bearbeiten"
+        }
+      },
+      "room": {
+        "title": "Room configuration",
+        "description": "Analysis observes the room. When setpoint synchronization is explicitly enabled, Raumwärme transfers changes between the selected individual radiator thermostats in heating mode. Other controllers must not write setpoints for these devices simultaneously. Measurements are archived when device assignments change.",
+        "data": {
+          "name": "Room name",
+          "indoor": "Room temperature sensor",
+          "climates": "Radiator thermostats or shared room controller (only individual thermostats for synchronization)",
+          "outdoor": "Local outdoor temperature sensor",
+          "weather": "Weather service (fallback)",
+          "comfort": "Desired comfort temperature (for heat-up estimation only)",
+          "window": "Window contact (optional)",
+          "adaptive_comfort": "Adaptive comfort control (adjust thermostat targets during scheduled comfort)",
+          "sync_enabled": "Synchronize setpoints of all radiator thermostats (optional)",
+          "mold_enabled": "Monitor mold risk (optional, no heating action)",
+          "schedule_preview_enabled": "Configure weekly heating schedule",
+          "calendar_preview_enabled": "Enable local calendar preview (read only)",
+          "indoor_max_age": "Room sensor – max. data age",
+          "outdoor_max_age": "Outdoor sensor – max. data age"
+        },
+        "data_description": {
+          "indoor_max_age": "0 = automatic device profile. Learning requires fresher data.",
+          "outdoor_max_age": "0 = automatic device profile. Learning requires fresher data."
+        }
+      },
+      "mold": {
+        "title": "Mold risk – measurement sources",
+        "description": "Monitoring and advice only. Select the wall temperature sensor or enter the estimated temperature difference to the coldest wall. Complete local outdoor measurement pairs have priority over weather data. A check interval is independent of the maximum age of each sensor reading.",
+        "data": {
+          "mold_indoor_humidity": "Indoor humidity",
+          "mold_outdoor_humidity": "Local outdoor humidity (optional with weather service)",
+          "mold_wall_sensor": "Wall temperature sensor",
+          "mold_wall_offset": "Estimated wall cooling",
+          "mold_wait": "Ventilation grace period before renewed warning",
+          "mold_learning": "Recognize temporary humidity peaks",
+          "mold_interval": "Check interval",
+          "mold_indoor_humidity_max_age": "Indoor humidity – max. data age",
+          "mold_outdoor_humidity_max_age": "Outdoor humidity – max. data age",
+          "mold_wall_sensor_max_age": "Wall sensor – max. data age"
+        },
+        "data_description": {
+          "mold_indoor_humidity_max_age": "0 = automatic device profile. Learning requires fresher data.",
+          "mold_outdoor_humidity_max_age": "0 = automatic device profile. Learning requires fresher data.",
+          "mold_wall_sensor_max_age": "0 = automatic device profile. Learning requires fresher data.",
+          "mold_wall_offset": "Difference between indoor air and coldest wall, in K. Only without a wall sensor."
+        }
+      },
+      "schedule": {
+        "title": "Weekly heating schedule – preview or control",
+        "description": "Enter heating periods for each day, e.g. 06:00-08:00, 15:00-20:00. Empty days use setback. 22:00-06:00 crosses midnight. Copying replaces Tuesday through Friday with Monday. Enable control separately and disable competing schedules. First change occurs at the next observed transition.",
+        "data": {
+          "schedule_comfort": "Comfort temperature",
+          "schedule_setback": "Setback temperature",
+          "schedule_copy_weekdays": "Copy Monday to Tuesday through Friday",
+          "schedule_mon": "Monday",
+          "schedule_tue": "Tuesday",
+          "schedule_wed": "Wednesday",
+          "schedule_thu": "Thursday",
+          "schedule_fri": "Friday",
+          "schedule_sat": "Saturday",
+          "schedule_sun": "Sunday",
+          "schedule_control_enabled": "Explicitly enable scheduled control (heating commands from next transition)",
+          "overwrite_days": "Vorhandene Zeiten beim Kopieren überschreiben"
+        }
+      },
+      "calendar": {
+        "title": "Local calendar – room preview",
+        "description": "Assign up to four local calendars to one site and person for this room. Enter one exact event title => program name per line (e.g. Night shift => Night). No commands or absence inference; the weekly plan remains unchanged.",
+        "data": {
+          "calendar_site": "Site",
+          "calendar_person": "Person (clear name)",
+          "calendar_entities": "Local calendars",
+          "calendar_programs": "Event title => program (one per line)"
+        }
+      },
+      "calendar_setup": {
+        "title": "Calendar preview",
+        "description": "All other room settings stay unchanged. No heating commands.",
+        "data": {
+          "calendar_preview_enabled": "Enable read-only calendar preview"
+        }
+      },
+      "planner": {
+        "title": "Heizplan bearbeiten",
+        "description": "Während der Heizzeiten gilt die Komforttemperatur, sonst die Absenktemperatur. Erst in der Wochenvorschau speichern.\n\n{info}",
+        "data": {
+          "action": "Was möchtest du tun?"
+        }
+      },
+      "settings": {
+        "title": "Temperaturen und Eingabe",
+        "description": "{info}",
+        "data": {
+          "name": "Planname",
+          "comfort": "Komforttemperatur",
+          "setback": "Absenktemperatur",
+          "input": "Eingabeart",
+          "band": "Toleranz zur Beobachtung"
+        }
+      },
+      "kind": {
+        "title": "Heizungsart",
+        "description": "{info}",
+        "data": {
+          "kind": "Heizungsart"
+        }
+      },
+      "work": {
+        "title": "Arbeitswoche ohne Kalender",
+        "description": "{info}",
+        "data": {
+          "days": "Arbeitstage"
+        }
+      },
+      "day": {
+        "title": "Zeiten auswählen",
+        "description": "{info}",
+        "data": {
+          "row": "Tag oder Profil"
+        }
+      },
+      "literal": {
+        "title": "Heizzeiten als Text",
+        "description": "{info}",
+        "data": {
+          "times": "Heizzeiten"
+        }
+      },
+      "intervals": {
+        "title": "Heizzeiten bearbeiten",
+        "description": "{info}",
+        "data": {
+          "action": "Was möchtest du tun?"
+        }
+      },
+      "clear": {
+        "title": "Heizzeiten löschen",
+        "description": "{info}",
+        "data": {
+          "confirm": "Änderung bestätigen"
+        }
+      },
+      "window": {
+        "title": "Heizzeit eingeben",
+        "description": "{info}",
+        "data": {
+          "fh": "Von – Stunde",
+          "fm": "Von – Minute",
+          "th": "Bis – Stunde",
+          "tm": "Bis – Minute"
+        }
+      },
+      "copy": {
+        "title": "Tag kopieren",
+        "description": "{info}",
+        "data": {
+          "src": "Kopieren von",
+          "dest": "Kopieren auf"
+        }
+      },
+      "replace": {
+        "title": "Ausgewählte Tage ersetzen",
+        "description": "{info}",
+        "data": {
+          "confirm": "Änderung bestätigen"
+        }
+      },
+      "slots": {
+        "title": "Heizpläne dieses Raums",
+        "description": "{info}",
+        "data": {
+          "slot": "Speicherplatz"
+        }
+      },
+      "slot": {
+        "title": "Speicherplatz verwalten",
+        "description": "{info}",
+        "data": {
+          "action": "Was möchtest du tun?"
+        }
+      },
+      "slot_confirm": {
+        "title": "Auftrag bestätigen",
+        "description": "{info}",
+        "data": {
+          "name": "Planname",
+          "days": "Dauer in Tagen (alternativ zum Enddatum)",
+          "until": "Ende in Ortszeit (TT.MM.JJJJ HH:MM)",
+          "confirm": "Änderung bestätigen"
+        }
+      },
+      "extend": {
+        "title": "Befristung verlängern",
+        "description": "{info}",
+        "data": {
+          "until": "Ende in Ortszeit (TT.MM.JJJJ HH:MM)"
+        }
+      },
+      "finish_visit": {
+        "title": "Vorzeitig zurückkehren",
+        "description": "{info}",
+        "data": {
+          "confirm": "Änderung bestätigen"
+        }
+      },
+      "review": {
+        "title": "Wochenvorschau und Freigabe",
+        "description": "{info}\n\nDauerhafte Pläne senden erst beim nächsten Wechsel. Befristete Pläne beginnen etwa zwei Minuten nach dem Speichern.",
+        "data": {
+          "control": "Zeitsteuerung aktivieren (Heizbefehle ab nächstem Wechsel)",
+          "confirm": "Diesen Entwurf speichern (aus = zurück)",
+          "preview": "Wochenplan-Vorschau aktivieren"
+        }
+      },
+      "coldpoint": {
+        "title": "Kältepunkte im Raum",
+        "data": {
+          "point_action": "Messung auswählen"
+        }
+      },
+      "point_value": {
+        "title": "Oberflächenmessung",
+        "description": "{conditions}",
+        "data": {
+          "point_name": "Messstelle",
+          "point_wall": "Oberflächentemperatur",
+          "point_confirm": "Ungewöhnlichen Messwert bestätigen",
+          "point_delete": "Ausgewählten Messwert löschen",
+          "cancel_point": "Änderungen verwerfen"
+        }
+      },
+      "weekedit": {
+        "title": "Heating times · Week",
+        "description": "{info}",
+        "data": {
+          "name": "Planname",
+          "comfort": "Komforttemperatur",
+          "setback": "Absenktemperatur",
+          "schedule_mon": "Montag",
+          "schedule_tue": "Dienstag",
+          "schedule_wed": "Mittwoch",
+          "schedule_thu": "Donnerstag",
+          "schedule_fri": "Freitag",
+          "schedule_sat": "Samstag",
+          "schedule_sun": "Sonntag",
+          "rw_h03_next": "Weiter zu",
+          "rw_mode": "Schedule type",
+          "rw_days": "Workdays",
+          "rw_p0": "Workday morning",
+          "rw_p1": "Day off morning",
+          "rw_p2": "Evening before work",
+          "rw_p3": "Evening before day off"
+        }
+      },
+      "weekstore": {
+        "title": "Save new plan",
+        "description": "{info}\n\nThe base plan stays unchanged. Activate separately.",
+        "data": {
+          "confirm": "Save plan (off = back)"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Enter a room name.",
+      "missing_climate": "Select at least one thermostat.",
+      "missing_outside": "Select at least one outdoor temperature source.",
+      "same_sensor": "Indoor and outdoor sensors must differ.",
+      "duplicate_room": "An observation already exists for this room sensor.",
+      "duplicate_climate": "Select each thermostat once.",
+      "sync_needs_two": "Synchronization requires at least two individual radiator thermostats.",
+      "sync_overlap": "A thermostat is already assigned to another room that would participate in synchronization.",
+      "missing_indoor": "A room sensor is required for this selection.",
+      "invalid_source": "Select a temperature source.",
+      "mold_external_required": "Mold risk monitoring requires an independent room sensor as the preferred source.",
+      "mold_sensor_required": "Select a suitable sensor.",
+      "mold_local_pair": "Local outdoor humidity requires a local outdoor temperature sensor.",
+      "mold_outside_required": "Configure local outdoor humidity or a weather service.",
+      "mold_wall_choose": "Select only one of the two wall temperature options.",
+      "mold_wall_required": "Provide a wall temperature sensor or estimated wall temperature drop.",
+      "mold_same_sensor": "Separate entities are required for distinct measurement locations and quantities.",
+      "mold_invalid": "Invalid mold monitoring setting.",
+      "schedule_invalid": "Invalid periods or temperatures. Periods must not overlap; setback must not exceed comfort.",
+      "schedule_sync_required": "Setpoint synchronization must be enabled for multiple radiators.",
+      "calendar_invalid": "Check calendar, site and person.",
+      "calendar_rules_invalid": "Enter unique title => program pairs, one per line (max. 24).",
+      "calendar_local_required": "Select only local Home Assistant calendars.",
+      "calendar_scope_conflict": "Calendar already assigned to another site or person.",
+      "plan_invalid": "Eingaben prüfen. Keine Überschneidungen, Absenkung höchstens Komfort. Für mehrere Geräte bei aktiver Zeitsteuerung Kopplung einschalten.",
+      "confirm_copy": "Zum Ersetzen der vorhandenen Heizzeiten bitte das Überschreiben bestätigen.",
+      "point_missing": "Frische Innen- und Außenwerte sowie Innenfeuchte erforderlich.",
+      "point_invalid": "Name und Temperatur prüfen. Ungewöhnliche Messwerte ausdrücklich bestätigen.",
+      "sensor_age_invalid": "Use 0 (automatic) or 5–360 minutes."
+    },
+    "abort": {
+      "plan_changed": "Einstellungen wurden inzwischen geändert. Bitte neu öffnen.",
+      "period_elapsed": "Das Ende liegt zu nahe. Bitte neu planen.",
+      "point_cancelled": "Messung verworfen.",
+      "point_expired": "Zeitfenster abgelaufen. Bitte Messung erneut starten."
+    }
+  }
+}
